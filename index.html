@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMRAH</title>
+<style>
+body{margin:0;background:#f2f7f4;font-family:Arial}
+header{background:#087c54;color:white;text-align:center;padding:22px}
+.container{padding:15px;max-width:500px;margin:auto}
+.card{background:white;padding:18px;margin:15px 0;border-radius:15px}
+h2{color:#087c54}
+input,button{width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border-radius:9px;font-size:16px}
+input{border:1px solid #ccc}
+button{background:#087c54;color:white;border:0;font-weight:bold}
+a{color:#087c54}
+</style>
+</head>
+<body>
+<header>
+<h1>🚗 HAMRAH</h1>
+<p>साथ चलें, सफर बाँटें</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>📍 अपनी लोकेशन</h2>
+<button onclick="getLocation()">मेरी वर्तमान लोकेशन प्राप्त करें</button>
+<p id="location">अभी लोकेशन नहीं मिली है।</p>
+<a id="map" target="_blank" hidden>Google Maps पर देखें</a>
+</div>
+
+<div class="card">
+<h2>🔎 सवारी खोजें</h2>
+<input id="from" placeholder="कहाँ से जाना है?">
+<input id="to" placeholder="कहाँ तक जाना है?">
+<input id="date" type="date">
+<button onclick="searchRide()">सवारी खोजें</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>🚘 अपनी सवारी दें</h2>
+<input id="driver" placeholder="ड्राइवर का नाम">
+<input id="mobile" placeholder="मोबाइल नंबर" type="tel">
+<input id="carfrom" placeholder="कहाँ से जाएंगे?">
+<input id="carto" placeholder="कहाँ तक जाएंगे?">
+<button onclick="addRide()">सवारी डालें</button>
+<p id="driverResult"></p>
+</div>
+
+<div class="card">
+<h2>🤝 HAMRAH</h2>
+<p>यात्रियों और ड्राइवरों को एक साथ जोड़ने का आपका अपना प्लेटफॉर्म।</p>
+</div>
+</div>
+
+<script>
+function getLocation(){
+if(!navigator.geolocation){
+alert("आपका मोबाइल GPS सपोर्ट नहीं कर रहा");
+return;
+}
+document.getElementById("location").innerText="लोकेशन खोजी जा रही है...";
+navigator.geolocation.getCurrentPosition(
+function(position){
+let lat=position.coords.latitude;
+let lon=position.coords.longitude;
+document.getElementById("from").value=lat+","+lon;
+document.getElementById("location").innerText=
+"आपकी लोकेशन मिल गई! 📍";
+let link=document.getElementById("map");
+link.href="https://www.google.com/maps?q="+lat+","+lon;
+link.hidden=false;
+},
+function(error){
+document.getElementById("location").innerText=
+"लोकेशन नहीं मिली। GPS चालू करें और अनुमति दें।";
+},
+{enableHighAccuracy:true,timeout:15000}
+);
+}
+function searchRide(){
+let a=document.getElementById("from").value;
+let b=document.getElementById("to").value;
+if(!a||!b){alert("दोनों जगह भरें");return;}
+document.getElementById("result").innerText=
+a+" से "+b+" तक की सवारी खोजी जा रही है। अभी यह डेमो है।";
+}
+function addRide(){
+let n=document.getElementById("driver").value;
+let m=document.getElementById("mobile").value;
+let a=document.getElementById("carfrom").value;
+let b=document.getElementById("carto").value;
+if(!n||!m||!a||!b){alert("सभी जानकारी भरें");return;}
+document.getElementById("driverResult").innerText=
+"जानकारी दर्ज हुई। यह अभी डेमो है।";
+}
+</script>
+</body>
+</html>
